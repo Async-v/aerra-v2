@@ -133,4 +133,15 @@
   }
 }
 
+.card-item {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: cardReveal 0.8s ease-in-out forwards;
+}
 
+@keyframes cardReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -48,13 +48,15 @@ const Home = () => {
             <Container>
                 <GridLayout className="grid-md-container">
                     {cards.map((card, index) => (
-                        <Card
-                            className={"card-item"}
-                            key={card.id}
-                            image={card.image}
-                            title={card.title}
-                            date={card.date}
-                        />
+                        <div key={card.id} className="card-item" style={{ animationDelay: `${index * 15}ms`, }}>
+                            <Card
+                                className={"card-item"}
+                                key={card.id}
+                                image={card.image}
+                                title={card.title}
+                                date={card.date}
+                            />
+                        </div>
                     ))}
                 </GridLayout>
             </Container>
