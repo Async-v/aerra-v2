@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: aerra-medium;
+  src: url("public/fonts/light.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: aerra-light;
+  src: url("public/fonts/medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: aerra-bold;
+  src: url("public/fonts/bold.woff2") format("woff2");
+}
+
+@theme {
+
+  --font-aerra-light: aerra-light;
+  --font-aerra-medium: aerra-medium;
+  --font-aerra-bold: aerra-bold;
+
+  --color-black: #0E1011;
+
+  --blur-5xs: 3px;
+
+}
+
+@layer base {
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    width: 100dvw;
+    overflow-x: hidden;
+    font-family: var(--font-aerra-medium);
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+
+
+@layer components {
+  .page-container {
+    width: 100dvw;
+    min-height: 100dvh;
+    padding: 6px;
+    background-color: var(--color-black);
+  }
+}
+
+@layer components {
+  .grid-layout {
+    @apply grid grid-cols-[repeat(2, minmax(50px, 1fr))] lg:grid-cols-5 gap-[5.5px];
+  }
+}
+
+@layer components {
+
+  .card-img {
+    @apply absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-in-out;
+  }
+
+  .card-text-anim {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 300ms ease-in-out, transform 300ms ease-in-out;
+    transition-delay: 0ms;
+  }
+
+  .card-text-anim-reverse {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 300ms ease-in-out, transform 300ms ease-in-out;
+    transition-delay: 0ms;
+  }
+
+  .card:hover .card-text-anim {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 100ms;
+  }
+
+  .card:hover .card-text-anim-reverse {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 100ms;
+  }
+}
+
+
+
+@utility flex-center {
+  @apply flex justify-center items-center;
+}
+
+@utility glass-overlay {
+  @apply flex-center absolute inset-0 opacity-0 transition-all duration-300 ease-in-out;
+
+  background: rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(var(--blur-5xs));
+  -webkit-backdrop-filter: blur(var(--blur-5xs));
+
+  .group:hover & {
+    opacity: 1;
+  }
+}
+
+
+
+@media (min-width: 810px) and (max-width: 1200px) {
+  .grid-md-container {
+    grid-template-columns: repeat(4, minmax(50px, 1fr));
+  }
+}
+
+
