@@ -21,7 +21,9 @@
   --font-aerra-medium: aerra-medium;
   --font-aerra-bold: aerra-bold;
 
-  --color-black: #0E1011;
+  --color-black-dark: #0E1011;
+  --color-black-light: #1a1c1d;
+  --color-black-mid: #131515;
 
   --blur-5xs: 3px;
 
@@ -64,13 +66,19 @@
     width: 100dvw;
     min-height: 100dvh;
     padding: 6px;
-    background-color: var(--color-black);
+    background-color: var(--color-black-dark);
   }
 }
 
 @layer components {
   .grid-layout {
-    @apply grid grid-cols-[repeat(2, minmax(50px, 1fr))] lg:grid-cols-5 gap-[5.5px];
+    @apply grid grid-cols-2 lg:grid-cols-5 gap-[5.5px];
+  }
+
+  @media (min-width: 810px) and (max-width: 1200px) {
+    .grid-md-container {
+      grid-template-columns: repeat(4, minmax(50px, 1fr));
+    }
   }
 }
 
@@ -125,13 +133,12 @@
   }
 }
 
-
-
-@media (min-width: 810px) and (max-width: 1200px) {
-  .grid-md-container {
-    grid-template-columns: repeat(4, minmax(50px, 1fr));
-  }
+@utility section-info{
+  @apply bg-black-light w-screen rounded-lg mt-[5px] h-fit p-8
 }
+
+
+
 
 .card-item {
   opacity: 0;

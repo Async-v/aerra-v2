@@ -1,7 +1,9 @@
 import React from 'react'
 import Container from '../components/layouts/Container'
 import Card from '../components/common/Card';
-import GridLayout from '../components/layouts/GridLayout';
+import OccupationCard from '../components/common/OccupationCard';
+import PagesNavigation from '../components/common/PagesNavigation';
+import CreatorCredit from '../components/common/CreatorCredit';
 
 const cards = [
     { id: 1, image: "public/images/card-imgs/img-1.webp", title: "volley", date: "07/2026" },
@@ -43,12 +45,13 @@ const cards = [
 
 const Home = () => {
 
+
     return (
         <>
             <Container>
-                <GridLayout className="grid-md-container">
+                <section className="grid-layout grid-md-container">
                     {cards.map((card, index) => (
-                        <div key={card.id} className="card-item" style={{ animationDelay: `${index * 15}ms`, }}>
+                        <div key={card.id} className="card-item" style={{ animationDelay: `${index * 15}ms` }}>
                             <Card
                                 className={"card-item"}
                                 key={card.id}
@@ -58,7 +61,43 @@ const Home = () => {
                             />
                         </div>
                     ))}
-                </GridLayout>
+                </section>
+                <section className="section-info lg:hidden">
+                    <OccupationCard
+                        image={"images/profile.avif"}
+                        name={"Aera Soris"}
+                        occupation={"Photographer"}
+                    />
+                    <PagesNavigation
+                        section={"pages"}
+                        pages={[
+                            { title: "home", href: "/" },
+                            { title: "about", href: "/about" },
+                            { title: "contact", href: "/contact" },
+                        ]}
+                    />
+                    <PagesNavigation
+                        section={"CMS"}
+                        pages={[
+                            { title: "work", href: "/work" },
+                            { title: "work single", href: "/work-single" },
+                            { title: "work category", href: "/work-category" },
+                        ]}
+                    />
+                    <PagesNavigation
+                        section={"utility pages"}
+                        pages={[
+                            { title: "404", href: "/404" },
+                            { title: "terms", href: "/terms" },
+                            { title: "licensing", href: "/licensing" },
+                        ]}
+                    />
+                    <CreatorCredit 
+                        tag={"Crafted by"}
+                        image={"images/profile.avif"}
+                        text={"Gola Templates"}
+                    />
+                </section>
             </Container>
         </>
     )
