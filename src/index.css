@@ -79,6 +79,31 @@
     .grid-md-container {
       grid-template-columns: repeat(4, minmax(50px, 1fr));
     }
+
+    .large-device{
+      display: flex;
+      flex-direction: column;
+
+      .occupation{
+        display: none;
+      }
+
+      .navigations{
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+        padding: 0 30px;
+      }
+
+      .large{
+        width: 100%;
+        padding: 0 30px;
+        justify-items: flex-start
+      }
+    }
+    
   }
 }
 
