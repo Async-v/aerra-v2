@@ -1,8 +1,11 @@
 import React from 'react'
+import PageSection from '../components/layouts/PageSection'
 
 const About = () => {
     return (
-        <div>About</div>
+        <>
+            <PageSection />
+        </>
     )
 }
 

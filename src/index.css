@@ -37,7 +37,7 @@
 
   html {
     scroll-behavior: smooth;
-    scrollbar-gutter: stable;
+    scrollbar-gutter: auto;
   }
 
   body {
@@ -75,20 +75,28 @@
     @apply grid grid-cols-2 lg:grid-cols-5 gap-[5.5px];
   }
 
+  .grid-layout-w {
+    @apply grid grid-cols-3 lg:grid-cols-6 gap-[6px];
+  }
+
   @media (min-width: 810px) and (max-width: 1200px) {
-    .grid-md-container {
+    .grid-md-container-h {
       grid-template-columns: repeat(4, minmax(50px, 1fr));
     }
 
-    .large-device{
+    .grid-md-container-w {
+      grid-template-columns: repeat(6, minmax(50px, 1fr));
+    }
+
+    .large-device {
       display: flex;
       flex-direction: column;
 
-      .occupation{
+      .occupation {
         display: none;
       }
 
-      .navigations{
+      .navigations {
         width: 100%;
         display: flex;
         justify-content: center;
@@ -97,13 +105,23 @@
         padding: 0 30px;
       }
 
-      .large{
+      .large {
         width: 100%;
         padding: 0 30px;
         justify-items: flex-start
       }
     }
-    
+
+  }
+
+  @media (min-width: 1200px) {
+    .large-device {
+      display: none;
+    }
+
+    .grid-md-container-w {
+      grid-template-columns: repeat(8, minmax(50px, 1fr));
+    }
   }
 }
 
@@ -140,6 +158,61 @@
   }
 }
 
+@layer components {
+
+  .reuse-section {
+    @apply w-full h-full;
+  }
+}
+
+/* About and Contact reuseble container style  */
+/* @layer components {
+
+  
+  .section-a-c {
+    @apply w-full max-h-screen;
+  }
+
+  .grid-a-c {
+    @apply grid grid-cols-[2.4fr_1fr] gap-[6px] ;
+  }
+
+  
+  .profile-image {
+    @apply w-full h-full  overflow-hidden rounded-[6px];
+  }
+
+  .profile-image video {
+    @apply w-full h-full object-cover;
+  }
+
+
+  .about-content {
+    @apply max-h-screen flex flex-col justify-between p-14 bg-black-light text-white rounded-[6px];
+  }
+
+  .about-heading h2 {
+    @apply text-4xl mb-2;
+  }
+
+  .about-heading p {
+    @apply text-gray-400 text-lg leading-relaxed;
+  }
+
+  .about-description {
+    @apply flex flex-col text-gray-400 text-sm leading-relaxed gap-3 mb-5 mt-auto;
+  }
+
+
+  .about-brands {
+    @apply flex-center gap-3;
+  }
+
+  .brand-item {
+    @apply flex items-center gap-1.5 text-xs font-semibold;
+  }
+} */
+
 
 
 @utility flex-center {
@@ -158,7 +231,7 @@
   }
 }
 
-@utility section-info{
+@utility section-info {
   @apply bg-black-light w-screen rounded-lg mt-[5px] h-fit p-8
 }
 

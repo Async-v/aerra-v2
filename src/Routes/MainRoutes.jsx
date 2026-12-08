@@ -3,7 +3,7 @@ import React from 'react'
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 
-import Home from '../pages/Home'
+import Home from '../pages/Hero/Home'
 import About from '../pages/About'
 import Work from '../pages/Work'
 import Contact from '../pages/Contact'
