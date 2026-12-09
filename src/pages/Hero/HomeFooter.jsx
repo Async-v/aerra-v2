@@ -3,9 +3,9 @@ import OccupationCard from '../../components/common/OccupationCard';
 import PagesNavigation from '../../components/common/PagesNavigation';
 import CreatorCredit from '../../components/common/CreatorCredit';
 
-const HomeFooter = () => {
+const HomeFooter = ({className}) => {
     return (
-        <section className="section-info large-device ">
+        <section className={`section-info large-device ${className}`}>
             <div className='occupation'>
                 <OccupationCard
                     image={"images/profile.avif"}

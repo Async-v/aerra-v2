@@ -15,8 +15,14 @@
   src: url("public/fonts/bold.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: aerra-huge-light;
+  src: url("public/fonts/light-v.woff2") format("woff2");
+}
+
 @theme {
 
+  --font-aerra-huge-light: aerra-huge-light;
   --font-aerra-light: aerra-light;
   --font-aerra-medium: aerra-medium;
   --font-aerra-bold: aerra-bold;
@@ -159,61 +165,54 @@
 }
 
 @layer components {
-
-  .reuse-section {
-    @apply w-full h-full;
-  }
-}
-
-/* About and Contact reuseble container style  */
-/* @layer components {
-
-  
-  .section-a-c {
-    @apply w-full max-h-screen;
+  .brand-marquee {
+    @apply overflow-hidden;
+    max-width: 100%;
   }
 
-  .grid-a-c {
-    @apply grid grid-cols-[2.4fr_1fr] gap-[6px] ;
+  @media(min-width: 1024px) {
+    .brand-marquee {
+      max-width: 350px;
+    }
   }
 
-  
-  .profile-image {
-    @apply w-full h-full  overflow-hidden rounded-[6px];
+  @media(min-width: 1500px) {
+    .brand-marquee {
+      min-width: 100%;
+    }
   }
 
-  .profile-image video {
-    @apply w-full h-full object-cover;
+  .brand-marquee-track {
+    @apply flex w-max;
+    animation: brand-scroll 18s linear infinite;
+    will-change: transform;
   }
 
-
-  .about-content {
-    @apply max-h-screen flex flex-col justify-between p-14 bg-black-light text-white rounded-[6px];
-  }
-
-  .about-heading h2 {
-    @apply text-4xl mb-2;
-  }
-
-  .about-heading p {
-    @apply text-gray-400 text-lg leading-relaxed;
-  }
-
-  .about-description {
-    @apply flex flex-col text-gray-400 text-sm leading-relaxed gap-3 mb-5 mt-auto;
-  }
-
-
-  .about-brands {
-    @apply flex-center gap-3;
+  .brand-marquee-group {
+    @apply flex items-center gap-10 shrink-0;
+    padding-right: 30px;
   }
 
   .brand-item {
-    @apply flex items-center gap-1.5 text-xs font-semibold;
+    @apply flex items-center gap-1 shrink-0;
+    font-size: 20px;
+    white-space: nowrap;
   }
-} */
 
+  .brand-icon {
+    @apply flex items-center justify-center text-2xl;
+  }
+}
 
+@keyframes brand-scroll {
+  from {
+    transform: translateX(50);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
 
 @utility flex-center {
   @apply flex justify-center items-center;
@@ -234,7 +233,6 @@
 @utility section-info {
   @apply bg-black-light w-screen rounded-lg mt-[5px] h-fit p-8
 }
-
 
 
 
