@@ -7,7 +7,7 @@ const About = () => {
     return (
         <Container className='p-0'>
             <section className='min-h-screen grid grid-cols-1 lg:grid-cols-[2.35fr_1fr] lg:gap-0.5'>
-                <div className=' p-[6px] pb-[3px] lg:h-dvh'>
+                <div className=' p-[6px] pb-[3px] lg:pb-[6px] lg:h-dvh'>
                     <video
                         className='h-full w-full object-cover rounded-[5px]'
                         src='videos/about.mp4'
@@ -17,7 +17,7 @@ const About = () => {
                     />
                 </div>
 
-                <div className='h-fit lg:h-dvh p-[6px] py-[3px] lg:p-[6px_6px_6px_0px]'>
+                <div className='h-fit lg:h-dvh p-[6px] py-[3px] lg:pr-2 lg:p-[6px_6px_6px_0px]'>
                     <div className='h-fit lg:h-full flex flex-col text-white bg-black-light rounded-[5px] py-6 px-8 lg:py-10  lg:px-12'>
                         <div className='mb-8 lg:mb-0'>
                             <h2 className='text-[39px] font-aerra-huge-light mb-0.8'>Meet Amora</h2>
