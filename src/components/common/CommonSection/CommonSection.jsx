@@ -2,9 +2,8 @@ import React from 'react'
 import './CommonSection.css'
 import Container from '../../layouts/Container'
 import HomeFooter from '../../../pages/Hero/HomeFooter'
-import ContactForm from '../ContactForm/ContactForm'
 
-const CommonSection = ({ className, video, title, text }) => {
+const CommonSection = ({ className, video, title, text, component }) => {
     return (
         <Container className='p-0'>
             <section className={`common-section ${className || ''}`}>
@@ -26,7 +25,7 @@ const CommonSection = ({ className, video, title, text }) => {
                         </div>
 
                         <div className='contact-form-container'>
-                            <ContactForm />
+                            {component}
                         </div>
                     </div>
                 </div>

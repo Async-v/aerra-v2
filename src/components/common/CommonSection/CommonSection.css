@@ -7,6 +7,11 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 0;
+
+}
+
+::-webkit-scrollbar {
+    display: none;
 }
 
 /* Video section */
@@ -45,7 +50,7 @@
 
 .common-title h2 {
     margin-bottom: 3px;
-    font-family: 'Aerra Huge Light', sans-serif;
+    font-family: var(--font-aerra-huge-light);
     font-size: 39px;
     font-weight: 300;
 }
@@ -68,12 +73,16 @@
 
 @media (min-width: 810px) and (max-width: 1200px) {
     .common-title {
-        padding:50px 50px;
+        padding: 50px 50px;
         padding-bottom: 0;
     }
 
     .contact-form-container {
         padding: 50px;
+    }
+
+    .common-container {
+        padding-bottom: 0;
     }
 }
 
@@ -104,9 +113,14 @@
         font-family: var(--font-aerra-huge-light);
     }
 
+    .common-container {
+        padding-bottom: 0;
+    }
+
 }
 
 @media (min-width: 1300px) {
+
     .common-section {
         min-height: 100vh;
         grid-template-columns: 2.35fr 1fr;
@@ -132,4 +146,7 @@
         font-family: var(--font-aerra-huge-light);
     }
 
+    .common-container {
+        padding-bottom: 0;
+    }
 }
